@@ -10,8 +10,8 @@ bot = telebot.TeleBot(TOKEN)
 def start(message):
     markup = ReplyKeyboardMarkup(resize_keyboard=True)
 
-    start_btn = KeyboardButton("🚀 شروع")
-    markup.add(start_btn)
+    btn = KeyboardButton("🚀 شروع")
+    markup.add(btn)
 
     bot.send_message(
         message.chat.id,
@@ -21,7 +21,7 @@ def start(message):
 
 # ---------------- MAIN MENU ----------------
 @bot.message_handler(func=lambda m: m.text == "🚀 شروع")
-def main_menu(message):
+def menu(message):
     markup = ReplyKeyboardMarkup(resize_keyboard=True)
 
     buy = KeyboardButton("⚡️ خرید سرویس")
@@ -36,7 +36,7 @@ def main_menu(message):
         reply_markup=markup
     )
 
-# ---------------- PACKAGES ----------------
+# ---------------- BUY ----------------
 @bot.message_handler(func=lambda m: m.text == "⚡️ خرید سرویس")
 def buy(message):
 
@@ -68,7 +68,7 @@ def support(message):
 
     bot.send_message(
         message.chat.id,
-        "دوست خوب من ،اگر ۶ ساعت از رسیدی که ارسال کردی گذشت و برات سرویس ارسال نشد...بهم پیام بده❤️✨\n\n@lightindarkness9"
+        "دوست خوب من، اگر ۶ ساعت از ارسال رسید گذشت و سرویس دریافت نکردی، پیام بده ❤️✨\n\n@lightindarkness9"
     )
 
 # ---------------- RUN ----------------
